@@ -1,0 +1,243 @@
+# FirestarKalendarz - kalendarz adwentowy
+# Kazdy dzien mozna odebrac tylko RAZ z jednego adresu IP (niezaleznie od konta).
+
+# Strefa czasowa, wedlug ktorej odblokowuja sie dni
+strefa: "Europe/Warsaw"
+
+# Miesiac kalendarza (12 = grudzien)
+miesiac: 12
+
+# Ile dni ma kalendarz (maksymalnie 24)
+dni-w-kalendarzu: 24
+
+# Rok kalendarza. 0 = biezacy rok (co roku kalendarz startuje od nowa)
+rok: 0
+
+# Czy mozna odbierac zalegle dni (te, ktore juz minely)
+odbior-zaleglych: true
+
+# IP ignorowane przez limit - dla nich limit liczy sie na konto (UUID), nie na IP.
+# Przydatne gdy serwer stoi za proxy bez przekazywania IP.
+ignorowane-ip:
+  - "127.0.0.1"
+
+gui:
+  tytul: "ᴋᴀʟᴇɴᴅᴀʀᴢ ᴀᴅᴡᴇɴᴛᴏᴡʏ"
+  przedmioty:
+    dostepny: "CHEST"
+    zalegly: "TRAPPED_CHEST"
+    odebrany: "MINECART"
+    zablokowany: "BARRIER"
+    wygasly: "BARRIER"
+    info: "CLOCK"
+  info:
+    nazwa: "&#55FFFF&lKalendarz adwentowy"
+    lore:
+      - ""
+      - "&7Codziennie nowa nagroda do odebrania!"
+      - "&7Nagrodę z każdego dnia można odebrać"
+      - "&7tylko &craz z jednego adresu IP&7."
+      - ""
+      - "&7Odebrane z Twojego IP: &f{odebrane}&8/&f{max}"
+  opisy:
+    dostepny:
+      nazwa: "&#55FF55&lDzień {dzien} &8- &a{nazwa}"
+      lore:
+        - ""
+        - "&7Nagroda:"
+        - "{nagroda}"
+        - ""
+        - "&aKliknij, aby odebrać!"
+    zalegly:
+      nazwa: "&#FFAA00&lDzień {dzien} &8- &6{nazwa} &7(zaległy)"
+      lore:
+        - ""
+        - "&7Nagroda:"
+        - "{nagroda}"
+        - ""
+        - "&6Kliknij, aby odebrać zaległą nagrodę!"
+    odebrany:
+      nazwa: "&7Dzień {dzien} &8- &7{nazwa}"
+      lore:
+        - ""
+        - "&cNagroda z tego dnia została już odebrana"
+        - "&cz Twojego adresu IP."
+        - "&7Odebrał: &f{nick}"
+    zablokowany:
+      nazwa: "&cDzień {dzien}"
+      lore:
+        - ""
+        - "&7Nagroda: &8???"
+        - ""
+        - "&cOdblokuje się: &f{data}"
+    wygasly:
+      nazwa: "&8Dzień {dzien}"
+      lore:
+        - ""
+        - "&cTen dzień już minął."
+
+wiadomosci:
+  prefix: "&8[&c&lKalendarz&8] "
+  tylko-gracz: "&cTa komenda jest tylko dla graczy."
+  brak-permisji: "&cNie masz uprawnień."
+  odebrano: "&7Odebrano nagrodę z dnia &f{dzien}&7: &a{nazwa}&7!"
+  juz-odebrano: "&cNagroda z dnia {dzien} została już odebrana z Twojego adresu IP &8(&f{nick}&8)&c."
+  zablokowany: "&cTen dzień odblokuje się &f{data}&c."
+  wygasl: "&cNie możesz już odebrać nagrody z tego dnia."
+  przeladowano: "&aKonfiguracja przeładowana."
+  uzycie-admin: "&7Użycie: &c/kalendarz <reload|sprawdz <nick>|reset <nick> [dzień]>"
+  gracz-offline: "&cTen gracz nie jest online."
+  reset-ok: "&aZresetowano odbiory kalendarza dla IP gracza &f{gracz}&a."
+  reset-dzien-ok: "&aZresetowano dzień &f{dzien} &adla IP gracza &f{gracz}&a."
+  sprawdz-naglowek: "&7Odebrane dni dla IP gracza &c{gracz}&7:"
+  sprawdz-wpis: "&8- &7Dzień &f{dzien} &8(&7{nick}&8)"
+  sprawdz-pusto: "&7Z tego IP nic jeszcze nie odebrano."
+
+# Nagrody. "komendy" wykonuje konsola, %player% = nick gracza.
+# Mozesz tu wpisac dowolne komendy (inne pluginy, vPLN, klucze itd.).
+dni:
+  1:
+    nazwa: "Diamenty"
+    opis:
+      - "&7- &f3x Diament"
+    komendy:
+      - "give %player% diamond 3"
+  2:
+    nazwa: "Złote jabłka"
+    opis:
+      - "&7- &f4x Złote jabłko"
+    komendy:
+      - "give %player% golden_apple 4"
+  3:
+    nazwa: "Perły Endu"
+    opis:
+      - "&7- &f8x Perła Endu"
+    komendy:
+      - "give %player% ender_pearl 8"
+  4:
+    nazwa: "Odłamki netherytu"
+    opis:
+      - "&7- &f2x Odłamek netherytu"
+    komendy:
+      - "give %player% netherite_scrap 2"
+  5:
+    nazwa: "Stek na obiad"
+    opis:
+      - "&7- &f32x Stek"
+    komendy:
+      - "give %player% cooked_beef 32"
+  6:
+    nazwa: "Fajerwerki"
+    opis:
+      - "&7- &f32x Fajerwerk"
+    komendy:
+      - "give %player% firework_rocket 32"
+  7:
+    nazwa: "Szablon netherytu"
+    opis:
+      - "&7- &f1x Szablon ulepszenia netherytu"
+    komendy:
+      - "give %player% netherite_upgrade_smithing_template 1"
+  8:
+    nazwa: "Butelki doświadczenia"
+    opis:
+      - "&7- &f16x Butelka doświadczenia"
+    komendy:
+      - "give %player% experience_bottle 16"
+  9:
+    nazwa: "Bloki złota"
+    opis:
+      - "&7- &f8x Blok złota"
+    komendy:
+      - "give %player% gold_block 8"
+  10:
+    nazwa: "Obsydian"
+    opis:
+      - "&7- &f16x Obsydian"
+    komendy:
+      - "give %player% obsidian 16"
+  11:
+    nazwa: "Totem nieśmiertelności"
+    opis:
+      - "&7- &f1x Totem nieśmiertelności"
+    komendy:
+      - "give %player% totem_of_undying 1"
+  12:
+    nazwa: "Elytra"
+    opis:
+      - "&7- &f1x Elytra"
+    komendy:
+      - "give %player% elytra 1"
+  13:
+    nazwa: "Bloki diamentu"
+    opis:
+      - "&7- &f2x Blok diamentu"
+    komendy:
+      - "give %player% diamond_block 2"
+  14:
+    nazwa: "Więcej pereł"
+    opis:
+      - "&7- &f16x Perła Endu"
+    komendy:
+      - "give %player% ender_pearl 16"
+  15:
+    nazwa: "Zaczarowane jabłko"
+    opis:
+      - "&7- &f1x Zaczarowane złote jabłko"
+    komendy:
+      - "give %player% enchanted_golden_apple 1"
+  16:
+    nazwa: "Shulker box"
+    opis:
+      - "&7- &f1x Shulker box"
+    komendy:
+      - "give %player% shulker_box 1"
+  17:
+    nazwa: "Sztabki netherytu"
+    opis:
+      - "&7- &f2x Sztabka netherytu"
+    komendy:
+      - "give %player% netherite_ingot 2"
+  18:
+    nazwa: "Fajerwerkowa noc"
+    opis:
+      - "&7- &f64x Fajerwerk"
+    komendy:
+      - "give %player% firework_rocket 64"
+  19:
+    nazwa: "Latarnia"
+    opis:
+      - "&7- &f1x Latarnia morska"
+    komendy:
+      - "give %player% beacon 1"
+  20:
+    nazwa: "Więcej netherytu"
+    opis:
+      - "&7- &f3x Sztabka netherytu"
+    komendy:
+      - "give %player% netherite_ingot 3"
+  21:
+    nazwa: "Trzy zaczarowane jabłka"
+    opis:
+      - "&7- &f3x Zaczarowane złote jabłko"
+    komendy:
+      - "give %player% enchanted_golden_apple 3"
+  22:
+    nazwa: "Podwójny totem"
+    opis:
+      - "&7- &f2x Totem nieśmiertelności"
+    komendy:
+      - "give %player% totem_of_undying 2"
+  23:
+    nazwa: "Skarb diamentów"
+    opis:
+      - "&7- &f8x Blok diamentu"
+    komendy:
+      - "give %player% diamond_block 8"
+  24:
+    nazwa: "Wigilijny prezent"
+    opis:
+      - "&7- &f2x Shulker box + 5x Zaczarowane złote jabłko"
+    komendy:
+      - "give %player% shulker_box 2"
+      - "give %player% enchanted_golden_apple 5"

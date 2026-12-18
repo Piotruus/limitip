@@ -1,0 +1,15 @@
+name: FirestarKalendarz
+version: 1.0.0
+main: pl.firestar.kalendarz.Kalendarz
+api-version: "1.21"
+author: FIRESTAR
+description: Kalendarz adwentowy z nagrodami limitowanymi do jednego IP
+commands:
+  kalendarz:
+    description: Otwiera kalendarz adwentowy
+    usage: /kalendarz
+    aliases: [kal, adwent]
+permissions:
+  firestarkalendarz.admin:
+    description: Komendy administracyjne kalendarza (reload, sprawdz, reset)
+    default: op
